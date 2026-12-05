@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ntsrymod8kc2"]
+
+[ext_resource type="Shader" uid="uid://birh44oatqcf8" path="res://sine_wave.gdshader" id="1_d0f55"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ccujg"]
+render_priority = 0
+shader = ExtResource("1_d0f55")
+shader_parameter/animation_speed = Vector2(0.1, 0.1)
+shader_parameter/bumpiness = Vector2(1, 1)
+shader_parameter/displacement = -0.5529999787675
+shader_parameter/frequency = Vector2(4, 4)
+shader_parameter/colors_per_vertex = false
+shader_parameter/vertex_displacement = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_64ytp"]
+material = SubResource("ShaderMaterial_ccujg")
+uv2_padding = 4.04
+subdivide_width = 10
+subdivide_depth = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7c45"]
+render_priority = 0
+shader = ExtResource("1_d0f55")
+shader_parameter/animation_speed = Vector2(-0.1, 0)
+shader_parameter/bumpiness = Vector2(1, 1)
+shader_parameter/displacement = 0.2
+shader_parameter/frequency = Vector2(8, 8)
+shader_parameter/colors_per_vertex = false
+shader_parameter/vertex_displacement = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_uobtp"]
+material = SubResource("ShaderMaterial_i7c45")
+
+[node name="hashMap" type="Node3D" unique_id=286907564]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=267942060]
+mesh = SubResource("PlaneMesh_64ytp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=641788273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7849483, 0, 0)
+mesh = SubResource("SphereMesh_uobtp")
