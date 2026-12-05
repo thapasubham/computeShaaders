@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dd5la4torju4i"]
+
+[ext_resource type="Shader" uid="uid://brwx2rt54dnj0" path="res://hashing.gdshader" id="1_024y4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qs7l4"]
+render_priority = 0
+shader = ExtResource("1_024y4")
+shader_parameter/frequency = 64.0
+shader_parameter/hash_seed = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qs7l4"]
+material = SubResource("ShaderMaterial_qs7l4")
+size = Vector2(4, 4)
+subdivide_width = 5
+subdivide_depth = 5
+
+[node name="Hashing" type="Node3D" unique_id=1507482572]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1285502669]
+mesh = SubResource("PlaneMesh_qs7l4")
