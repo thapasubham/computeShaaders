@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bjr4sp8l0naxr"]
+
+[ext_resource type="Shader" uid="uid://swbrrhke4v6c" path="res://voronoi.gdshader" id="1_7ytg5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_351v8"]
+render_priority = 0
+shader = ExtResource("1_7ytg5")
+shader_parameter/points_mult = 2
+shader_parameter/area_size = 1.85
+shader_parameter/cell_contrast = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qs7l4"]
+material = SubResource("ShaderMaterial_351v8")
+size = Vector2(4, 4)
+subdivide_width = 50
+subdivide_depth = 50
+
+[node name="Hashing" type="Node3D" unique_id=1507482572]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1285502669]
+mesh = SubResource("PlaneMesh_qs7l4")
