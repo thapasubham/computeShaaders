@@ -5,14 +5,16 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qs7l4"]
 render_priority = 0
 shader = ExtResource("1_024y4")
-shader_parameter/frequency = 64.0
+shader_parameter/frequency = 128.0
 shader_parameter/hash_seed = 0
+shader_parameter/visualization = 2
+shader_parameter/displacement = -0.5
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_qs7l4"]
 material = SubResource("ShaderMaterial_qs7l4")
 size = Vector2(4, 4)
-subdivide_width = 5
-subdivide_depth = 5
+subdivide_width = 64
+subdivide_depth = 64
 
 [node name="Hashing" type="Node3D" unique_id=1507482572]
 

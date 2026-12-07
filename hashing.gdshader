@@ -2,6 +2,8 @@ shader_type spatial;
 
 uniform float frequency = 1.0;
 uniform uint hash_seed= 0;
+uniform int visualization : hint_enum("Grayscale", "RG", "RGB") = 0;
+uniform float displacement =0.5;
 struct Hasher{
 	uint bits;
 };
@@ -26,18 +28,50 @@ uint hash(Hasher h) {
 }
 
 float hash_to_float(uint hash) {
-	hash &= 3u;
-	return float(hash) / 3.0;
+return uintBitsToFloat(hash & 0x007FFFFFu | 0x3F800000u) - 1.0;
 }
 
-void fragment() {
+vec2 hash_to_vec2(uint hash) {
+	return uintBitsToFloat(uvec2(
+			hash<<7u,
+			hash >> 9u
+
+	) & uvec2(0x007FFF80u) | uvec2(0x3F800000u)) - 1.0;
+}
+vec3 hash_to_vec3(uint hash){
+	return uintBitsToFloat(uvec3(
+		(hash<<12u)& 0x007FF000u,
+		(hash << 1u) & 0x007FF000u,
+		(hash >> 9u) & 0x007FE000u
+	) | uvec3(0x3F800000u)) - 1.0;
+	
+}
+void vertex(){
 	vec2 coordinates = floor(frequency *(UV-0.5));
 	Hasher h = new_hasher();
 	h= hasher(h, coordinates.x);
 	h = hasher(h, coordinates.y);
 
 	uint hash = hash(h);
-	hash >>= uint(float(UV.y*32.0));
-	float value = hash_to_float(hash);
-	ALBEDO = vec3(value);
+	vec3 value =vec3(0.0);
+	switch (visualization){
+	case 0:
+	value = vec3(hash_to_float(hash));
+	break;
+	case 1:
+	value = vec3(hash_to_vec2(hash),0.0);
+	break;
+	case 2:
+		value = vec3(hash_to_vec3(hash));
+		break;
+		}
+	VERTEX.y+= NORMAL.y*displacement*value.y;
+	COLOR.rgb= value;
+}
+void fragment() {
+	
+
+	ALBEDO = COLOR.rgb;
+
+
 }
