@@ -6,6 +6,11 @@ uniform bool colored = true;
 uniform vec3 color_min : source_color = vec3(1.0, 0.0, 0.0);
 uniform vec3 color_mid : source_color = vec3(0.0);
 uniform vec3 color_max : source_color = vec3(1.0);
+uniform int smoothness : hint_enum("Step", "Linear", "Smooth", "Smoother") = 3;
+
+uniform bool use_vertex = false;
+uniform float displacement =0.5;
+uniform float bumpiness =0.5;
 
 #define USE_STANDARD_FRACTAL_PATTERN_SETTINGS
 #define USE_FRACTAL_PATTERN_ANIMATION_SETTINGS
@@ -27,6 +32,11 @@ float animated_hash_to_float(Hasher h, float t) {
 	}
 }
 
+PatternSample value_sample(Hasher h, float time) {
+	PatternSample sample = zero_pattern_sample();
+	sample.v = animated_hash_to_float(h, time);
+	return sample;
+}
 PatternSample sample_value_noise(
 		int octave,
 		float frequency,
@@ -48,22 +58,33 @@ PatternSample sample_value_noise(
 	);
 	float timeA = time + time_stagger;
 	float timeB = time + (0.5 - time_stagger);
-	float v00 = animated_hash_to_float(h00, timeA);
-	float v10 = animated_hash_to_float(h10, timeB);
-	float v01 = animated_hash_to_float(h01, timeB);
-	float v11 = animated_hash_to_float(h11, timeA);
-	PatternSample s = zero_pattern_sample();
-	vec2 t = smoothstep(0.0, 1.0, fractional_coordinates);
-	s.v = mix(
-			mix(v00, v10, t.x),
-			mix(v01, v11, t.x),
-			t.y
-	);
-	return s;
+	PatternSample v00 = value_sample(h00, timeA);
+	PatternSample v10 = value_sample(h10, timeB);
+	PatternSample v01 = value_sample(h01, timeB);
+	PatternSample v11 = value_sample(h11, timeA);
+	vec2 t = fractional_coordinates;
+	PatternSample tx = zero_pattern_sample();
+		tx.v = t.x;
+		tx.dx=1.0;
+		tx = smooth01(tx, smoothness);
+		PatternSample ty = zero_pattern_sample();
+		ty.v = t.y;
+		ty.dy=1.0;
+		ty = smooth01(ty, smoothness);
+
+		PatternSample s = blend(
+				blend(v00, v10, tx),
+				blend(v01, v11, tx),
+				ty
+		);
+		s.dx *= frequency;
+			s.dy *= frequency;
+			return s;
 }
 
 #define SAMPLE_PATTERN_FUNCTION sample_value_noise
 #include "res://shaderInclude/fractal.gdshaderinc"
+
 
 vec3 colorize(float v) {
 	if (colored) {
@@ -79,6 +100,17 @@ vec3 colorize(float v) {
 		return vec3(v);
 	}
 }
+void vertex(){
+	if (use_vertex) {
+		PatternSample pattern_sample = sample_fractal_pattern(
+				standard_fractal_pattern_settings(),
+				UV - 0.5,
+				TIME
+		);
+		VERTEX += NORMAL * (pattern_sample.v * displacement);
+	}
+
+}
 
 void fragment() {
 	PatternSample pattern_sample = sample_fractal_pattern(
@@ -87,4 +119,11 @@ void fragment() {
 			TIME
 	);
 	ALBEDO = colorize(pattern_sample.v);
+	vec2 d =
+			vec2(pattern_sample.dx, pattern_sample.dy) *
+			displacement * bumpiness;
+	NORMAL = cross(
+			TANGENT + NORMAL * d.x,
+			BINORMAL - NORMAL * d.y
+	);
 }

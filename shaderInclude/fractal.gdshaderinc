@@ -7,7 +7,6 @@ PatternSample dummy_sample_pattern(int octave,PATTERN_FREQUENCY_TYPE frequency, 
 	return zero_pattern_sample();
 }
 #endif
-
 PatternSample normalize_fractal_sample(FractalPatternSettings settings, PatternSample s) {
 	float scale = 1.0 - settings.persistence;
 	if (settings.adaptive_fractal_scale) {
