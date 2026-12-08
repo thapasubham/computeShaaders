@@ -8,15 +8,15 @@ shader = ExtResource("1_d0f55")
 shader_parameter/animation_speed = Vector2(0.1, 0.1)
 shader_parameter/bumpiness = Vector2(1, 1)
 shader_parameter/displacement = -0.5529999787675
+shader_parameter/function = 0
+shader_parameter/colors_per_vertex = false
+shader_parameter/derivatives_per_vertex = false
+shader_parameter/vertex_displacement = true
 shader_parameter/base_frequency = Vector2(8, 8)
 shader_parameter/octaves = 4
 shader_parameter/lacunarity = 2.0
 shader_parameter/persistence = 0.5
 shader_parameter/adaptive_fractal_scale = false
-shader_parameter/function = 0
-shader_parameter/colors_per_vertex = false
-shader_parameter/derivatives_per_vertex = false
-shader_parameter/vertex_displacement = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_64ytp"]
 material = SubResource("ShaderMaterial_ccujg")
@@ -30,15 +30,15 @@ shader = ExtResource("1_d0f55")
 shader_parameter/animation_speed = Vector2(0.01, 0)
 shader_parameter/bumpiness = Vector2(1, 1)
 shader_parameter/displacement = 0.2
+shader_parameter/function = 0
+shader_parameter/colors_per_vertex = false
+shader_parameter/derivatives_per_vertex = false
+shader_parameter/vertex_displacement = true
 shader_parameter/base_frequency = Vector2(6, 6)
 shader_parameter/octaves = 5
 shader_parameter/lacunarity = 2.0
 shader_parameter/persistence = 0.5
 shader_parameter/adaptive_fractal_scale = false
-shader_parameter/function = 0
-shader_parameter/colors_per_vertex = false
-shader_parameter/derivatives_per_vertex = false
-shader_parameter/vertex_displacement = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_uobtp"]
 material = SubResource("ShaderMaterial_i7c45")
