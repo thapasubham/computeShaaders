@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dgumd5wmgcljf"]
+
+[ext_resource type="Shader" uid="uid://beny6qfgsjc7a" path="res://noise.gdshader" id="1_tr5ve"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qs7l4"]
+render_priority = 0
+shader = ExtResource("1_tr5ve")
+shader_parameter/hash_seed = 0
+shader_parameter/animation = true
+shader_parameter/colored = true
+shader_parameter/color_min = Color(1, 0, 0, 1)
+shader_parameter/color_mid = Color(1, 0.91004837, 0.886509, 1)
+shader_parameter/color_max = Color(0.4509804, 0.6039216, 0.22352941, 1)
+shader_parameter/base_frequency = 2.0
+shader_parameter/octaves = 8
+shader_parameter/lacunarity = 2.0
+shader_parameter/persistence = 0.5000000074506
+shader_parameter/adaptive_fractal_scale = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qs7l4"]
+material = SubResource("ShaderMaterial_qs7l4")
+size = Vector2(4, 4)
+subdivide_width = 64
+subdivide_depth = 64
+
+[node name="Hashing" type="Node3D" unique_id=1507482572]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1285502669]
+mesh = SubResource("PlaneMesh_qs7l4")

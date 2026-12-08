@@ -3,7 +3,7 @@
 
 #ifndef SAMPLE_PATTERN_FUNCTION
 #define SAMPLE_PATTERN_FUNCTION dummy_sample_pattern
-PatternSample dummy_sample_pattern(int octave,PATTERN_FREQUENCY_TYPE frequency, vec2 uv) {
+PatternSample dummy_sample_pattern(int octave,PATTERN_FREQUENCY_TYPE frequency, vec2 uv, float time) {
 	return zero_pattern_sample();
 }
 #endif
@@ -16,12 +16,12 @@ PatternSample normalize_fractal_sample(FractalPatternSettings settings, PatternS
 	return multiply(s, scale);
 }
 
-PatternSample sample_fractal_pattern(FractalPatternSettings settings,vec2 uv) {
+PatternSample sample_fractal_pattern(FractalPatternSettings settings,vec2 uv,float time) {
 	PatternSample sum = zero_pattern_sample();
 	PATTERN_FREQUENCY_TYPE sample_frequency = settings.base_frequency;
 	float amplitude = 1.0;
 	for (int i = 0; i < settings.octaves; i++) {
-		sum = add(sum, multiply(SAMPLE_PATTERN_FUNCTION(i, sample_frequency, uv), amplitude));
+		sum = add(sum, multiply(SAMPLE_PATTERN_FUNCTION(i, sample_frequency, uv, time), amplitude));
 		sample_frequency *= settings.lacunarity;
 		amplitude *= settings.persistence;
 	}
