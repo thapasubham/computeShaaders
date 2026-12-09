@@ -5,7 +5,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qs7l4"]
 render_priority = 0
 shader = ExtResource("1_024y4")
-shader_parameter/hash_seed = 16
+shader_parameter/pattern_seed = 16
 shader_parameter/visualization = 2
 shader_parameter/base_frequency = 64.0
 shader_parameter/octaves = 6

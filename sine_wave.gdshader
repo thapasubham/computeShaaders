@@ -28,7 +28,7 @@ vec3 colorize(float v) {
 	}
 }
 
-PatternSample sample_pattern(int octave, vec2 frequency, vec2 uv, float time) {
+PatternSample sample_pattern(uint seed, int octave, vec2 frequency, vec2 uv, float time) {
 	vec2 f = frequency * TAU;
 	vec2 t = f * uv;
 	PatternSample s = zero_pattern_sample();

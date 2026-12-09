@@ -1,6 +1,5 @@
 shader_type spatial;
 
-uniform uint hash_seed = 0;
 uniform int visualization : hint_enum("Grayscale", "RG", "RGB") = 0;
 
 #define USE_STANDARD_FRACTAL_PATTERN_SETTINGS
@@ -10,9 +9,9 @@ uniform int visualization : hint_enum("Grayscale", "RG", "RGB") = 0;
 #include "res://shaderInclude/pattern_sample.gdshaderinc"
 #include "res://shaderInclude/hasher.gdshaderinc"
 
-PatternSample sample_hash(int octave, float frequency, vec2 uv, float time) {
+PatternSample sample_hash(uint seed, int octave, float frequency, vec2 uv, float time) {
 	vec2 coordinates = floor(frequency * uv);
-	Hasher h = hasher(hash_seed + uint(octave));
+	Hasher h = hasher(seed + uint(octave));
 	h = hasher(h, coordinates.x);
 	h = hasher(h, coordinates.y);
 	uint hash = hash(h);
